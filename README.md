@@ -8,7 +8,7 @@ Bilingual (English / 日本語) helper for nursery parents: shows the monthly lu
 - **Full month menu** in English, Japanese or both: staple, main dish, side, soup, drink, snack, plus the nursery's notes, nutrition and newsletter.
 - **Change any day**: switch spoon / fork / both / no lunch. Your choices are saved and used by the reminder.
 - **Add next month from a photo**: upload the printed 予定献立表. Claude reads it, translates every dish and suggests a utensil for each day, learning from your earlier choices. Review, then save.
-- **Nightly reminder** (19:43 JST) as a push notification, in both languages:
+- **Installable app (PWA)** with a nightly push reminder at the time you choose, in both languages:
   > Tomorrow (Thu 17 Dec): pack a SPOON 🥄 — Tofu simmered with vegetables
   > 明日（12月17日・木）はスプーンを持たせてください — 五目豆腐
 
@@ -23,26 +23,46 @@ Bilingual (English / 日本語) helper for nursery parents: shows the monthly lu
 ## Layout
 
 ```
-index.html          The app: one self-contained page (HTML, CSS, JS)
-data/2026-12.json   December 2026 menu, the format each month is saved in
-docs/reminder.md    The nightly reminder's schedule and instructions
-render.yaml         Render Blueprint (static site)
+server.js                    Node server: API, storage, photo reading, web push, reminder timing
+public/index.html            The app (also runs as a Claude artifact)
+public/sw.js                 Service worker: offline use and notifications
+public/manifest.webmanifest  PWA manifest (install to Home Screen)
+public/icons/                App icons
+data/2026-12.json            December 2026 menu, loaded into storage on first start
+render.yaml                  Render Blueprint: web service + Postgres
+.github/workflows/remind.yml Calls the app every 15 minutes so the reminder goes out on time
+docs/reminder.md             How the reminder works
 ```
-
-## How it runs
-
-The page is hosted as a Claude artifact. It uses two artifact capabilities:
-
-- `db`: stores one document per month at `menus/YYYY-MM` (format: `data/2026-12.json`).
-- `sample` with images: sends the uploaded menu photo to Claude to read and translate.
-
-Without them (for example opened as a plain file) it still shows the built-in December menu, and keeps changes in the browser only.
 
 ## Deploy on Render
 
-`render.yaml` is a Render Blueprint for a static site (no build step). In Render: **New → Blueprint**, pick this repo, apply.
+1. In Render: **New → Blueprint**, pick this repo, apply. It creates the `bag-ready` web service and the `bag-ready-db` Postgres database.
+2. Render asks for two values:
+   - `ANTHROPIC_API_KEY`: a Claude API key from console.anthropic.com, used to read menu photos.
+   - `APP_PASSCODE`: any passcode for your family. The app asks for it once per device.
+3. After the deploy, open the service's **Environment** tab and copy the generated `CRON_SECRET`.
+4. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**, add:
+   - `APP_URL`: the Render URL, e.g. `https://bag-ready.onrender.com`
+   - `CRON_SECRET`: the value from step 3
+5. Open the app on your phone, enter the passcode, then **Get notifications on this device**. On iPhone or iPad, first use Share → **Add to Home Screen** and open it from there (iOS 16.4 or later).
 
-The Render copy shows the built-in December menu with all views and the language switch, and keeps your spoon or fork changes in the browser. Photo upload, shared saving and the nightly reminder need the Claude-hosted app, since they use Claude's artifact storage and image reading.
+Render's free Postgres database expires after a limited time (check Render's current free-tier terms). Upgrade it, or point `DATABASE_URL` to another Postgres such as Neon or Supabase, to keep your menus. Without `DATABASE_URL` the server keeps data in a local file, which a redeploy wipes.
+
+## Changing the reminder time
+
+In the app: **Reminders → Time**, pick a time, **Save**. The time zone is Asia/Tokyo. The scheduler checks every 15 minutes, so the notification arrives within about 15 minutes after the set time (GitHub can delay scheduled runs at busy times). Details: `docs/reminder.md`.
+
+## Running locally
+
+```
+npm install
+APP_PASSCODE=test CRON_SECRET=test ANTHROPIC_API_KEY=... npm start
+# open http://localhost:3000
+```
+
+## Claude artifact version
+
+The same page also runs as a Claude artifact. There it uses artifact capabilities instead of the server: `db` stores one document per month at `menus/YYYY-MM`, and `sample` with images reads the uploaded photo. A Claude Code scheduled task sends the nightly reminder.
 
 ## Month data format
 

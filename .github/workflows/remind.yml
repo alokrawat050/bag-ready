@@ -1,0 +1,22 @@
+# Wakes the Render app every 15 minutes so it can send the evening reminder
+# at the time set in the app. Needs two repository secrets:
+#   APP_URL      e.g. https://bag-ready.onrender.com
+#   CRON_SECRET  the CRON_SECRET value from the Render service's Environment tab
+name: Reminder tick
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+jobs:
+  tick:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Call the app
+        env:
+          APP_URL: ${{ secrets.APP_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}
+        run: |
+          if [ -z "$APP_URL" ] || [ -z "$CRON_SECRET" ]; then echo "Set APP_URL and CRON_SECRET secrets"; exit 0; fi
+          curl -fsS --retry 4 --retry-delay 20 --retry-all-errors --max-time 90 \
+            -X POST -H "Authorization: Bearer $CRON_SECRET" "$APP_URL/api/cron/tick"

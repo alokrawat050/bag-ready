@@ -1,0 +1,20 @@
+{
+  "name": "bag-ready",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bilingual nursery lunch menu that reminds you what to pack, like a spoon or fork.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.21.0",
+    "express": "^5.3.0",
+    "pg": "^8.23.1",
+    "web-push": "^4.0.0"
+  }
+}

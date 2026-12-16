@@ -1,0 +1,16 @@
+{
+  "name": "Bag Ready · 持ち物チェック",
+  "short_name": "Bag Ready",
+  "description": "Bilingual nursery lunch menu that reminds you what to pack, like a spoon or fork.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fffaf0",
+  "theme_color": "#d9412b",
+  "lang": "en",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

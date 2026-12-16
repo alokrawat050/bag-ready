@@ -5,6 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bag Ready · 持ち物チェック</title>
 <meta name="claude:search" content="A bilingual English and Japanese nursery school lunch menu that tells a parent whether to pack a spoon or a fork each day. It shows today's and the next lunch with a large spoon or fork drawing, the whole month as a list, and lets you upload a photo of the next printed menu to read it in. Like a school lunch calendar or kondate-hyo reminder.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d9412b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Bag Ready">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -60,13 +66,18 @@ i.gap{display:block;height:6px}
 .box p{margin:.4em 0}
 .nut{display:flex;flex-wrap:wrap;gap:18px}
 .nut b{display:block;font-size:26px;line-height:1.1}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:6px 18px;text-align:center;line-height:1.3;border-radius:999px;border:0;background:var(--red);color:#fff;font:inherit;font-weight:800;cursor:pointer}
 .btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
 .btn[disabled]{opacity:.5;cursor:default}
 label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 .status{color:var(--mute);font-size:14px;margin-top:10px;min-height:1.4em}
 .small{font-size:13px;color:var(--mute)}
 #preview{margin-top:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.row label{display:inline-flex;align-items:center;gap:8px;font-weight:700}
+input[type=time],input[type=password]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
+#lock{margin-top:20px}
 .scroll{overflow-x:auto}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.card{grid-template-columns:minmax(0,1fr) auto}.card .ico{order:2}}
 @media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-2px)}}
@@ -86,6 +97,11 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
 <div class="hero"><div class="wrap cards" id="cards"></div></div>
 
 <main class="wrap">
+  <form class="box" id="lock" hidden>
+    <p><b>Enter your passcode · パスコードを入力</b></p>
+    <div class="row"><input type="password" id="pass" autocomplete="current-password" aria-label="Passcode"><button class="btn">Unlock · 開く</button></div>
+    <p class="small">Set as APP_PASSCODE on the server. It is remembered on this device.</p>
+  </form>
   <section>
     <div class="bar">
       <h2 id="mtitle">Menu</h2>
@@ -123,7 +139,25 @@ label.btn input{position:absolute;opacity:0;width:1px;height:1px}
   <section>
     <h2>Reminders · 通知</h2>
     <div class="box">
-      <p>A reminder reaches your phone through the Claude app every evening before a lunch day, in English and Japanese, for example: “Tomorrow (Thu 17): pack a SPOON 🥄 · 明日はスプーンを持たせてください”. It reads the menu saved in Bag Ready, so upload each new month and it carries on.</p>
+      <div id="remclaude">
+        <p>A reminder reaches your phone through the Claude app every evening before a lunch day, in English and Japanese, for example: “Tomorrow (Thu 17): pack a SPOON 🥄 · 明日はスプーンを持たせてください”. It reads the menu saved in Bag Ready, so upload each new month and it carries on.</p>
+      </div>
+      <div id="srv" hidden>
+        <p>Every evening at the time below, Bag Ready checks tomorrow's lunch and sends a notification in English and Japanese to each device where notifications are on. Nothing is sent on days without lunch.</p>
+        <p class="ja">毎晩、設定した時刻に明日の給食を確認し、スプーンかフォークかを通知します。</p>
+        <div class="row">
+          <label>Time · 通知時刻 <input type="time" id="rtime" value="19:45"></label>
+          <label><input type="checkbox" id="ron" checked> On · オン</label>
+          <button class="btn alt" id="rsave" type="button">Save · 保存</button>
+          <span class="small" id="tzl"></span>
+        </div>
+        <div class="row">
+          <button class="btn" id="pon" type="button">Get notifications on this device · この端末で通知を受け取る</button>
+          <button class="btn alt" id="ptest" type="button">Send a test now · テスト送信</button>
+        </div>
+        <p class="small" id="pstate"></p>
+        <p class="small">iPhone or iPad: first add Bag Ready to the Home Screen (Share, then Add to Home Screen), open it from there, then tap the button above. · iPhoneはホーム画面に追加してから通知をオンにしてください。</p>
+      </div>
       <p class="small" id="dbstate">Connecting to saved menus…</p>
     </div>
   </section>
@@ -238,6 +272,7 @@ function render(){
 }
 async function save(m){
  months[m.ym]=m;keepLocal();
+ if(srv){try{await api("/api/menus/"+m.ym,{method:"PUT",body:JSON.stringify(m)});return true}catch(e){$("#dbstate").textContent="Could not save to the server: "+e.message}}
  if(db){try{await db.doc("menus/"+m.ym).set(m);return true}catch(e){$("#dbstate").textContent="Could not save to the server: "+(e.message||e)}}
  return false;
 }
@@ -268,11 +303,13 @@ let sample=null;
 $("#file").addEventListener("change",async e=>{
  const f=e.target.files[0];e.target.value="";if(!f)return;
  const st=$("#ustatus");
- if(!sample){st.textContent="Reading photos needs Claude, which is not available in this view. · この画面では読み取りできません。";return}
+ if(!sample&&!srv){st.textContent="Reading photos needs Claude, which is not available in this view. · この画面では読み取りできません。";return}
  st.textContent="Reading the menu… this takes about a minute. · 読み取り中…";
  try{
   const blob=await shrink(f);
-  const v=await sample.json(prompt(),{images:[blob],modelTier:"complex"});
+  const v=srv
+   ?await api("/api/parse",{method:"POST",body:JSON.stringify({image:await new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(r.result);r.onerror=no;r.readAsDataURL(blob)})})})
+   :await sample.json(prompt(),{images:[blob],modelTier:"complex"});
   if(!v||!/^\d{4}-\d{2}$/.test(v.ym)||!Array.isArray(v.days))throw new Error("The menu could not be read. Try a sharper, straight-on photo.");
   v.days=v.days.filter(x=>x&&Number.isInteger(x.d)).sort((a,b)=>a.d-b.d).map(x=>({...x,utensil:U[x.utensil]?x.utensil:(x.event?"none":"spoon")}));
   draft=v;st.textContent=`Read ${v.days.length} days. Check below, then save. · 確認して保存してください。`;showDraft();
@@ -303,11 +340,71 @@ $("#preview").addEventListener("click",async e=>{
 
 render();
 
+// ---- server mode (Render / any host running server.js) ----
+let srv=false,pass="",vapidKey="";
+try{pass=localStorage.getItem("bagready-pass")||""}catch(e){}
+async function api(p,o={}){
+ const r=await fetch(p,{...o,headers:{"content-type":"application/json","x-passcode":pass}});
+ const j=await r.json().catch(()=>({}));
+ if(r.status===401){$("#lock").hidden=false;throw new Error("Enter the passcode first · パスコードを入力してください")}
+ if(!r.ok)throw new Error(j.error||r.statusText);
+ return j;
+}
+async function loadServer(){
+ const list=await api("/api/menus");
+ for(const v of list)if(v&&v.ym&&Array.isArray(v.days))months[v.ym]=v;
+ keepLocal();$("#lock").hidden=true;
+ $("#dbstate").textContent=`Saved months: ${Object.keys(months).sort().join(", ")}.`;
+ render();
+ const st=await api("/api/settings");
+ $("#rtime").value=st.remindAt;$("#ron").checked=st.enabled;vapidKey=st.publicKey;
+ $("#tzl").textContent="Time zone · タイムゾーン: "+st.tz;
+ pushState();
+}
+const pushOK=()=>"serviceWorker" in navigator&&"PushManager" in window&&"Notification" in window;
+const b64u=x=>{const r=atob((x+"=".repeat((4-x.length%4)%4)).replace(/-/g,"+").replace(/_/g,"/"));return Uint8Array.from(r,c=>c.charCodeAt(0))};
+async function pushState(){
+ if(!pushOK()){$("#pon").disabled=true;$("#pstate").textContent="This browser can't receive notifications here. On iPhone, open Bag Ready from the Home Screen.";return}
+ const sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+ $("#pon").textContent=sub?"Turn off on this device · この端末の通知をオフ":"Get notifications on this device · この端末で通知を受け取る";
+ $("#pon").dataset.on=sub?"1":"";
+ if(sub)$("#pstate").textContent="Notifications are on for this device. · この端末で通知オン";
+}
+$("#lock").addEventListener("submit",e=>{
+ e.preventDefault();pass=$("#pass").value.trim();
+ try{localStorage.setItem("bagready-pass",pass)}catch(_){}
+ loadServer().catch(err=>{$("#dbstate").textContent=err.message});
+});
+$("#rsave").addEventListener("click",async()=>{
+ try{const st=await api("/api/settings",{method:"PUT",body:JSON.stringify({remindAt:$("#rtime").value,enabled:$("#ron").checked})});
+  $("#pstate").textContent=st.enabled?`Saved. Reminder every evening at ${st.remindAt}. · 毎晩${st.remindAt}に通知します。`:"Saved. Reminders are off. · 通知はオフです。"}
+ catch(e){$("#pstate").textContent=e.message}
+});
+$("#pon").addEventListener("click",async()=>{
+ const b=$("#pon");b.disabled=true;
+ try{
+  const reg=await navigator.serviceWorker.ready;
+  if(b.dataset.on){const sub=await reg.pushManager.getSubscription();if(sub){await api("/api/push/unsubscribe",{method:"POST",body:JSON.stringify({endpoint:sub.endpoint})});await sub.unsubscribe()}$("#pstate").textContent="Notifications are off for this device. · 通知オフ"}
+  else{
+   if(await Notification.requestPermission()!=="granted")throw new Error("Notifications are blocked. Allow them for this site in the browser or phone settings.");
+   const sub=await reg.pushManager.getSubscription()||await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(vapidKey)});
+   await api("/api/push/subscribe",{method:"POST",body:JSON.stringify({subscription:sub.toJSON()})});
+  }
+  await pushState();
+ }catch(e){$("#pstate").textContent=e.message||String(e)}
+ b.disabled=false;
+});
+$("#ptest").addEventListener("click",async()=>{
+ try{const r=await api("/api/push/test",{method:"POST"});$("#pstate").textContent=r.subscribers?`Sent to ${r.sent} of ${r.subscribers} device(s): “${r.msg.title}”`:"No device has notifications on yet. Tap the red button above first. · 先に上の赤いボタンを押してください。"}
+ catch(e){$("#pstate").textContent=e.message}
+});
+
 const use=n=>typeof claude!=="undefined"&&claude.use?claude.use(n):Promise.resolve(null);
+if(typeof claude!=="undefined"&&claude.use){
 use("sample").then(s=>{sample=s;if(!s)$("#upl").style.display="none"}).catch(()=>{});
 const tmo=setTimeout(()=>{$("#dbstate").textContent="Saved menus could not load; showing the copy on this device."},10000);
 use("db").then(d=>{
- db=d;if(!d){clearTimeout(tmo);$("#dbstate").textContent=typeof claude==="undefined"?"Running outside Claude: changes stay on this device. Photo upload and saving for reminders work in the Claude app version.":"Sign in to save menus for reminders. Showing the copy on this device.";return}
+ db=d;if(!d){clearTimeout(tmo);$("#dbstate").textContent="Sign in to save menus for reminders. Showing the copy on this device.";return}
  d.collection("menus").onSnapshot(s=>{
   clearTimeout(tmo);
   for(const doc of s.docs){const v=doc.data();if(v&&v.ym&&Array.isArray(v.days))months[v.ym]=structuredClone(v)}
@@ -316,6 +413,19 @@ use("db").then(d=>{
   render();
  },err=>{clearTimeout(tmo);$("#dbstate").textContent="Could not load saved menus: "+(err.message||err)});
 }).catch(()=>{});
+}else{
+ fetch("api/health").then(r=>r.ok?r.json():null).then(h=>{
+  if(!h||!h.ok)throw new Error("no server");
+  srv=true;$("#remclaude").hidden=true;$("#srv").hidden=false;
+  if(!h.ai){$("#upl").style.display="none";$("#ustatus").textContent="Photo reading is off: set ANTHROPIC_API_KEY on the server."}
+  if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+  return loadServer();
+ }).catch(e=>{
+  if(srv){$("#dbstate").textContent=e.message;return}
+  $("#upl").style.display="none";
+  $("#dbstate").textContent="Running without the server: changes stay on this device.";
+ });
+}
 }
 </script>
 </body>
