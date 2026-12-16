@@ -51,14 +51,22 @@ for (const f of await fs.readdir(path.join(DIR, "data")).catch(() => [])) {
   }
 }
 
-// VAPID keys for web push: from env, else generated once and stored.
+// VAPID keys for web push. They must stay the same across restarts, or phones stop getting
+// notifications. Order: env keys, else derived from CRON_SECRET (stable without storage),
+// else generated once and stored.
+function vapidFromSeed(seed) {
+  const priv = crypto.createHash("sha256").update("bag-ready-vapid:" + seed).digest();
+  const ecdh = crypto.createECDH("prime256v1");
+  ecdh.setPrivateKey(priv);
+  return { publicKey: ecdh.getPublicKey().toString("base64url"), privateKey: priv.toString("base64url") };
+}
 let vapid = process.env.VAPID_PUBLIC_KEY && process.env.VAPID_PRIVATE_KEY
   ? { publicKey: process.env.VAPID_PUBLIC_KEY, privateKey: process.env.VAPID_PRIVATE_KEY }
-  : await store.get("vapid");
+  : CRON_SECRET ? vapidFromSeed(CRON_SECRET) : await store.get("vapid");
 if (!vapid) { vapid = webpush.generateVAPIDKeys(); await store.set("vapid", vapid); }
 webpush.setVapidDetails(PUBLIC_URL, vapid.publicKey, vapid.privateKey);
 
-const DEFAULT_SETTINGS = { enabled: true, remindAt: "19:45", tz: "Asia/Tokyo", lastSent: "" };
+const DEFAULT_SETTINGS = { enabled: true, remindAt: process.env.REMIND_AT || "19:45", tz: process.env.REMIND_TZ || "Asia/Tokyo", lastSent: "", saved: false };
 const getSettings = async () => ({ ...DEFAULT_SETTINGS, ...(await store.get("settings")) });
 
 // ---------- helpers ----------
@@ -205,6 +213,7 @@ app.put("/api/settings", auth, wrap(async (req, res) => {
   if (b.remindAt !== undefined) { if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(b.remindAt)) return res.status(400).json({ error: "Time must be HH:MM" }); s.remindAt = b.remindAt; s.lastSent = ""; }
   if (b.tz !== undefined) { try { new Intl.DateTimeFormat("en", { timeZone: b.tz }); s.tz = b.tz; } catch { return res.status(400).json({ error: "Unknown time zone" }); } }
   if (b.enabled !== undefined) s.enabled = !!b.enabled;
+  s.saved = true;
   await store.set("settings", s);
   res.json(s);
 }));

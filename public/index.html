@@ -352,11 +352,17 @@ async function api(p,o={}){
 }
 async function loadServer(){
  const list=await api("/api/menus");
+ // The server may have restarted and lost uploads (no database): send back months only this device has.
+ const have=new Set(list.map(v=>v&&v.ym));
+ for(const k of Object.keys(months))if(!have.has(k))await api("/api/menus/"+k,{method:"PUT",body:JSON.stringify(months[k])}).catch(()=>{});
  for(const v of list)if(v&&v.ym&&Array.isArray(v.days))months[v.ym]=v;
  keepLocal();$("#lock").hidden=true;
  $("#dbstate").textContent=`Saved months: ${Object.keys(months).sort().join(", ")}.`;
  render();
- const st=await api("/api/settings");
+ let st=await api("/api/settings");
+ // Same for the reminder settings: restore this device's last saved choice.
+ let mine=null;try{mine=JSON.parse(localStorage.getItem("bagready-settings")||"null")}catch(e){}
+ if(!st.saved&&mine)st={...st,...await api("/api/settings",{method:"PUT",body:JSON.stringify(mine)})};
  $("#rtime").value=st.remindAt;$("#ron").checked=st.enabled;vapidKey=st.publicKey;
  $("#tzl").textContent="Time zone · タイムゾーン: "+st.tz;
  pushState();
@@ -366,6 +372,8 @@ const b64u=x=>{const r=atob((x+"=".repeat((4-x.length%4)%4)).replace(/-/g,"+").r
 async function pushState(){
  if(!pushOK()){$("#pon").disabled=true;$("#pstate").textContent="This browser can't receive notifications here. On iPhone, open Bag Ready from the Home Screen.";return}
  const sub=await (await navigator.serviceWorker.ready).pushManager.getSubscription();
+ // Re-register this device each time the app opens, in case the server forgot it.
+ if(sub)api("/api/push/subscribe",{method:"POST",body:JSON.stringify({subscription:sub.toJSON()})}).catch(()=>{});
  $("#pon").textContent=sub?"Turn off on this device · この端末の通知をオフ":"Get notifications on this device · この端末で通知を受け取る";
  $("#pon").dataset.on=sub?"1":"";
  if(sub)$("#pstate").textContent="Notifications are on for this device. · この端末で通知オン";
@@ -376,7 +384,9 @@ $("#lock").addEventListener("submit",e=>{
  loadServer().catch(err=>{$("#dbstate").textContent=err.message});
 });
 $("#rsave").addEventListener("click",async()=>{
- try{const st=await api("/api/settings",{method:"PUT",body:JSON.stringify({remindAt:$("#rtime").value,enabled:$("#ron").checked})});
+ try{const body={remindAt:$("#rtime").value,enabled:$("#ron").checked};
+  try{localStorage.setItem("bagready-settings",JSON.stringify(body))}catch(e){}
+  const st=await api("/api/settings",{method:"PUT",body:JSON.stringify(body)});
   $("#pstate").textContent=st.enabled?`Saved. Reminder every evening at ${st.remindAt}. · 毎晩${st.remindAt}に通知します。`:"Saved. Reminders are off. · 通知はオフです。"}
  catch(e){$("#pstate").textContent=e.message}
 });

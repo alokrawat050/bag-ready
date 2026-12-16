@@ -10,6 +10,8 @@
    > 明日（12月17日・木）はスプーンを持たせてください — 五目豆腐
 4. No lunch tomorrow (Sunday, holidays): nothing is sent. An event day says there's nothing to pack. Next month not uploaded yet: it asks you to upload the photo.
 
+**After a server restart** (no database): the server forgets your time and phones until a phone opens the app, which restores them. Keep the app opened now and then, or add a database (`DATABASE_URL`).
+
 **Change the time:** in the app, Reminders → Time → Save. **Turn it off:** untick On → Save, or turn off notifications on one device.
 **Test it:** Reminders → Send a test now.
 

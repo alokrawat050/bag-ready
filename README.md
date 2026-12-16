@@ -29,14 +29,14 @@ public/sw.js                 Service worker: offline use and notifications
 public/manifest.webmanifest  PWA manifest (install to Home Screen)
 public/icons/                App icons
 data/2026-12.json            December 2026 menu, loaded into storage on first start
-render.yaml                  Render Blueprint: web service + Postgres
+render.yaml                  Render Blueprint: web service (no database)
 .github/workflows/remind.yml Calls the app every 15 minutes so the reminder goes out on time
 docs/reminder.md             How the reminder works
 ```
 
 ## Deploy on Render
 
-1. In Render: **New → Blueprint**, pick this repo, apply. It creates the `bag-ready` web service and the `bag-ready-db` Postgres database.
+1. In Render: **New → Blueprint**, pick this repo, apply. It creates the `bag-ready` web service (free plan, no database).
 2. Render asks for two values:
    - `ANTHROPIC_API_KEY`: a Claude API key from console.anthropic.com, used to read menu photos.
    - `APP_PASSCODE`: any passcode for your family. The app asks for it once per device.
@@ -46,7 +46,15 @@ docs/reminder.md             How the reminder works
    - `CRON_SECRET`: the value from step 3
 5. Open the app on your phone, enter the passcode, then **Get notifications on this device**. On iPhone or iPad, first use Share → **Add to Home Screen** and open it from there (iOS 16.4 or later).
 
-Render's free Postgres database expires after a limited time (check Render's current free-tier terms). Upgrade it, or point `DATABASE_URL` to another Postgres such as Neon or Supabase, to keep your menus. Without `DATABASE_URL` the server keeps data in a local file, which a redeploy wipes.
+### Without a database
+
+The server keeps menus, the reminder time and the list of phones in a local file. Render wipes it whenever the service restarts or redeploys. To cope with that:
+
+- Each phone keeps its own copy and sends back what the server lost (uploaded months, your reminder time, its notification registration) every time the app is opened.
+- Notification keys are derived from `CRON_SECRET`, so phones stay registered across restarts.
+- Months in `data/*.json` are always loaded on start. Commit a month there to make it permanent.
+
+After a restart, the next reminder goes out once any phone has opened the app. Until then the server only knows the months in `data/` and the default time (`REMIND_AT`, 19:45). To make everything permanent, set `DATABASE_URL` to any Postgres database; the server uses it automatically.
 
 ## Changing the reminder time
 

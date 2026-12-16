@@ -1,4 +1,6 @@
 # Render Blueprint: New → Blueprint → pick this repo.
+# No database: data lives in a local file, which Render wipes on restart or redeploy.
+# Each phone sends its menus, reminder time and notification setting back when the app is opened.
 services:
   - type: web
     name: bag-ready
@@ -10,17 +12,11 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: DATABASE_URL
-        fromDatabase:
-          name: bag-ready-db
-          property: connectionString
       - key: ANTHROPIC_API_KEY   # for reading menu photos; Render asks for it on first deploy
         sync: false
       - key: APP_PASSCODE        # family passcode that protects the app; Render asks for it
         sync: false
-      - key: CRON_SECRET         # shared with the GitHub Actions scheduler
+      - key: CRON_SECRET         # shared with the GitHub Actions scheduler; also keeps notification keys stable
         generateValue: true
-
-databases:
-  - name: bag-ready-db
-    plan: free
+      - key: REMIND_AT           # reminder time used after a restart until a phone restores yours
+        value: "19:45"
