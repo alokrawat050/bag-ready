@@ -12,8 +12,6 @@ services:
     envVars:
       - key: NODE_VERSION
         value: "22"
-      - key: ANTHROPIC_API_KEY   # for reading menu photos; Render asks for it on first deploy
-        sync: false
       - key: APP_PASSCODE        # family passcode that protects the app; Render asks for it
         sync: false
       - key: CRON_SECRET         # shared with the GitHub Actions scheduler; also keeps notification keys stable

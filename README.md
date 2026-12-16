@@ -37,9 +37,8 @@ docs/reminder.md             How the reminder works
 ## Deploy on Render
 
 1. In Render: **New → Blueprint**, pick this repo, apply. It creates the `bag-ready` web service (free plan, no database).
-2. Render asks for two values:
-   - `ANTHROPIC_API_KEY`: a Claude API key from console.anthropic.com, used to read menu photos.
-   - `APP_PASSCODE`: any passcode for your family. The app asks for it once per device.
+2. Render asks for `APP_PASSCODE`: any passcode for your family. The app asks for it once per device.
+   - Optional: add `ANTHROPIC_API_KEY` (a Claude API key from console.anthropic.com) under **Environment** to turn on photo upload in the app. Without it, new months are added as `data/YYYY-MM.json` in this repo.
 3. After the deploy, open the service's **Environment** tab and copy the generated `CRON_SECRET`.
 4. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**, add:
    - `APP_URL`: the Render URL, e.g. `https://bag-ready.onrender.com`
