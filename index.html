@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bag Ready · 持ち物チェック</title>
+<meta name="claude:search" content="A bilingual English and Japanese nursery school lunch menu that tells a parent whether to pack a spoon or a fork each day. It shows today's and the next lunch with a large spoon or fork drawing, the whole month as a list, and lets you upload a photo of the next printed menu to read it in. Like a school lunch calendar or kondate-hyo reminder.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#1a1412);--card:light-dark(#ffffff,#261d1a);--ink:light-dark(#2a1d17,#f6ece4);--mute:light-dark(#76655b,#b9a89c);--red:#d9412b;--yolk:#f5b82e;--leaf:#3d8b4a;--line:light-dark(#efe2d2,#3a2c26)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "M PLUS Rounded 1c",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--red);color:#fff}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-block:18px}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0;font-weight:800}
+h1 small{display:block;font-size:15px;font-weight:700;opacity:.9;margin-top:4px}
+h2{font-size:26px;line-height:1.1;margin:0 0 14px;font-weight:800}
+.seg{display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:4px}
+.seg button{border:0;background:none;color:#fff;font:inherit;font-weight:700;min-height:40px;padding:0 14px;border-radius:999px;cursor:pointer}
+.seg button[aria-pressed=true]{background:#fff;color:var(--red)}
+button:focus-visible,select:focus-visible,input:focus-visible,label.btn:focus-within{outline:3px solid var(--yolk);outline-offset:2px}
+.hero{background:var(--red);padding-bottom:28px}
+.cards{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px}
+@media(max-width:760px){.cards{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--card);border-radius:22px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}
+.card.big{padding:26px}
+.card .when{font-weight:800;color:var(--red);font-size:15px}
+.card .verdict{font-size:clamp(28px,5vw,44px);line-height:1.05;font-weight:800;margin:4px 0 8px}
+.card .verdict .ja{display:block;font-size:.62em;color:var(--mute);margin-top:4px}
+.card .dish{color:var(--mute);font-size:15px}
+.ico{width:120px;height:160px}
+.big .ico{width:clamp(120px,22vw,190px);height:clamp(160px,30vw,250px)}
+.card:not(.big) .ico{width:80px;height:110px}
+.u-spoon .fill{fill:var(--yolk)}.u-fork .fill{fill:var(--leaf)}.u-both .fill{fill:var(--red)}.u-none .fill{fill:var(--mute)}
+section{padding:34px 0;border-bottom:1px solid var(--line)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar h2{margin:0}
+select,input[type=month]{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+table{width:100%;border-collapse:collapse;background:var(--card);border-radius:18px;overflow:hidden}
+th,td{text-align:start;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:13px;color:var(--mute);font-weight:700}
+tr.today td{background:light-dark(#fff3d6,#3a2d1a)}
+tr.past td{opacity:.55}
+td.d{white-space:nowrap;font-weight:800}
+td.d span{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.en{display:block}.ja{display:block}
+.both .en{color:var(--mute);font-size:.9em}
+.lang-en .ja,.lang-ja .en{display:none}
+.lang-ja .ja{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:6px}
+.pill svg{width:22px;height:30px;flex:none}
+.pill select{min-height:40px;font-size:15px;padding:0 6px;max-width:11em}
+i.gap{display:block;height:6px}
+.event td{font-weight:700;color:var(--red)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.box{background:var(--card);border-radius:18px;padding:18px}
+.box p{margin:.4em 0}
+.nut{display:flex;flex-wrap:wrap;gap:18px}
+.nut b{display:block;font-size:26px;line-height:1.1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:var(--red);color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.btn.alt{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+label.btn input{position:absolute;opacity:0;width:1px;height:1px}
+.status{color:var(--mute);font-size:14px;margin-top:10px;min-height:1.4em}
+.small{font-size:13px;color:var(--mute)}
+#preview{margin-top:16px}
+.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 12px;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7em;white-space:normal;color:var(--mute);font-size:12px}.stack td:empty{display:none}.card{grid-template-columns:minmax(0,1fr) auto}.card .ico{order:2}}
+@media(prefers-reduced-motion:no-preference){.card{transition:transform .2s}.card:hover{transform:translateY(-2px)}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body class="both">
+<header><div class="wrap">
+  <h1>Bag Ready <small>持ち物チェック · Spoon or fork? スプーン？フォーク？</small></h1>
+  <div class="seg" role="group" aria-label="Language">
+    <button data-lang="both" aria-pressed="true">EN + 日本語</button>
+    <button data-lang="en" aria-pressed="false">EN</button>
+    <button data-lang="ja" aria-pressed="false">日本語</button>
+  </div>
+</div></header>
+
+<div class="hero"><div class="wrap cards" id="cards"></div></div>
+
+<main class="wrap">
+  <section>
+    <div class="bar">
+      <h2 id="mtitle">Menu</h2>
+      <select id="month" aria-label="Month"></select>
+    </div>
+    <p class="small">Tap the utensil on any day to change it. Your choice is saved and used for reminders. · 各日のカトラリーはタップで変更できます。</p>
+    <table class="stack" id="tbl">
+      <thead><tr><th>Day · 日</th><th>Pack · 持ち物</th><th>Main · 主食/主菜</th><th>Side · 副菜</th><th>Soup / dessert · 汁物</th><th>Snack · おやつ</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Add next month's menu · 来月の献立を追加</h2>
+    <div class="grid2">
+      <div class="box">
+        <p>Take a photo of the printed 予定献立表 and upload it. Claude reads it, translates every dish and suggests spoon or fork for each day. Check it, then save.</p>
+        <p class="ja">配られた献立表の写真をアップロードすると、料理を読み取り、英訳し、スプーンかフォークかを提案します。</p>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
+          <label class="btn" id="upl">Upload photo · 写真を選ぶ<input type="file" id="file" accept="image/*"></label>
+        </div>
+        <div class="status" id="ustatus"></div>
+      </div>
+      <div class="box">
+        <p><b>How spoon or fork is chosen</b></p>
+        <p>Spoon: curry, rice bowls (丼), mapo tofu, mixed rice, soft tofu dishes. Fork: noodles, pasta, meatballs, fried or grilled meat and fish, nuggets, bread meals. Both when the day has one of each.</p>
+        <p class="ja">スプーン：カレー・丼・麻婆豆腐・混ぜご飯など。フォーク：麺類・パスタ・肉団子・揚げ物・焼き魚・パンの日など。</p>
+      </div>
+    </div>
+    <div id="preview"></div>
+  </section>
+
+  <section id="info"></section>
+
+  <section>
+    <h2>Reminders · 通知</h2>
+    <div class="box">
+      <p>A reminder reaches your phone through the Claude app every evening before a lunch day, in English and Japanese, for example: “Tomorrow (Thu 17): pack a SPOON 🥄 · 明日はスプーンを持たせてください”. It reads the menu saved in Bag Ready, so upload each new month and it carries on.</p>
+      <p class="small" id="dbstate">Connecting to saved menus…</p>
+    </div>
+  </section>
+</main>
+
+<script>
+{
+const U={spoon:{en:"Spoon",ja:"スプーン"},fork:{en:"Fork",ja:"フォーク"},both:{en:"Spoon + fork",ja:"スプーンとフォーク"},none:{en:"No lunch",ja:"給食なし"}};
+const WD={en:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],ja:["日","月","火","水","木","金","土"]};
+const T=(ja,en)=>({ja,en});
+const R=T("ご飯","Rice"),M=T("牛乳","Milk"),B=T("麦茶","Barley tea"),VS=T("野菜スープ","Vegetable soup");
+const day=(d,staple,main,side,soup,drink,snack,utensil)=>({d,staple,main,side,soup,drink,snack,utensil});
+const DEC={ym:"2026-12",school:"島名保育園",
+ days:[
+  day(1,R,T("豚ニラ玉","Pork and garlic-chive omelette"),T("キャベツの昆布和え","Cabbage with kelp"),T("大根の味噌汁","Daikon miso soup"),M,T("揚げパン","Sugar fried bread"),"spoon"),
+  day(2,R,T("回鍋肉","Twice-cooked pork"),T("じゃこ和え","Greens with baby sardines"),T("わかめスープ","Wakame seaweed soup"),M,T("おふラスク","Wheat-gluten rusks"),"fork"),
+  day(3,R,T("野菜の味噌煮","Vegetables simmered in miso"),T("納豆","Natto (fermented soybeans)"),T("じゃが芋の味噌汁","Potato miso soup"),M,T("ピザ","Pizza"),"spoon"),
+  day(4,null,T("和風パスタ","Japanese-style pasta"),T("じゃが芋の胡麻サラダ","Potato sesame salad"),T("小松菜のスープ","Komatsuna greens soup"),M,T("雪の宿せんべい","Sweet rice crackers (Yuki-no-Yado)"),"fork"),
+  {d:5,event:T("♪クリスマス発表会♪","Christmas recital"),utensil:"none"},
+  day(7,R,T("豚肉ごぼう","Pork with burdock root"),T("大根とツナのサラダ","Daikon and tuna salad"),T("なめこの味噌汁","Nameko mushroom miso soup"),M,T("豆腐ドーナツ","Tofu doughnuts"),"fork"),
+  day(8,null,T("味噌ラーメン","Miso ramen"),T("しゅうまい","Shumai dumplings"),T("みかん","Mandarin orange"),M,T("塩昆布おにぎり","Salted-kelp rice ball"),"fork"),
+  day(9,R,T("ミートボール","Meatballs"),T("三色和え","Three-colour vegetable salad"),T("チンゲン菜のスープ","Bok choy soup"),M,T("ぽたぽた焼き","Sweet rice crackers (Potapota-yaki)"),"fork"),
+  day(10,R,T("さばの味噌煮","Mackerel simmered in miso"),T("ポテトサラダ","Potato salad"),T("けんちん汁","Kenchin vegetable and tofu soup"),M,T("ジャムサンド","Jam sandwich"),"fork"),
+  day(11,R,T("唐揚げネギソース","Fried chicken with green-onion sauce"),T("もやしのじゃこ和え","Bean sprouts with baby sardines"),T("玉葱の味噌汁","Onion miso soup"),M,T("かっぱえびせん","Shrimp chips (Kappa Ebisen)"),"fork"),
+  day(12,null,T("焼きそば","Yakisoba fried noodles"),T("ぶどうゼリー","Grape jelly"),VS,B,T("ビスコ","Cream biscuits (Bisco)"),"fork"),
+  day(14,R,T("筑前煮","Chikuzen-ni (chicken and root vegetables)"),T("さつま芋サラダ","Sweet potato salad"),T("小松菜の味噌汁","Komatsuna miso soup"),M,T("マカロニみたらし","Macaroni with sweet soy glaze"),"fork"),
+  day(15,R,T("チキンカレー","Chicken curry"),T("大根のカニカマサラダ","Daikon and crab-stick salad"),T("白菜のスープ","Napa cabbage soup"),M,T("ばかうけ","Rice crackers (Bakauke)"),"spoon"),
+  day(16,null,T("あんかけうどん","Udon in thick savoury sauce"),T("大豆の五目煮","Soybeans simmered with vegetables"),T("みかん缶","Canned mandarin oranges"),M,T("誕生会（ほうれん草のケーキ）","Birthday party (spinach cake)"),"fork"),
+  day(17,R,T("五目豆腐","Tofu simmered with vegetables"),T("青菜とツナの香味和え","Greens and tuna, aromatic dressing"),T("もやしのスープ","Bean sprout soup"),M,T("いももち","Potato mochi"),"spoon"),
+  day(18,R,T("カジキマグロの立田揚げ","Tatsuta-fried swordfish"),T("切り干し大根のサラダ","Dried daikon salad"),T("白菜の味噌汁","Napa cabbage miso soup"),M,T("チョイス","Biscuits (Choice)"),"fork"),
+  day(19,null,T("焼肉丼","Grilled beef rice bowl"),T("オレンジゼリー","Orange jelly"),VS,B,T("サラダせんべい","Salted rice crackers"),"spoon"),
+  day(21,null,T("中華丼","Chinese-style rice bowl"),T("わかめサラダ","Wakame salad"),T("豆腐のスープ","Tofu soup"),M,T("マシュマロサンド","Marshmallow sandwich"),"spoon"),
+  day(22,null,T("三色丼","Three-colour rice bowl"),T("南瓜のサラダ","Pumpkin salad"),T("ほうれん草の味噌汁","Spinach miso soup"),M,T("フライドポテト","French fries"),"spoon"),
+  day(23,T("混ぜご飯","Mixed rice"),T("豆腐のナゲット","Tofu nuggets"),T("バナナ","Banana"),T("ちゃんこ鍋","Chanko hot pot"),M,T("ちんすこう","Okinawan shortbread (chinsuko)"),"both"),
+  day(24,T("ロールパン","Bread roll"),T("鶏のバジル焼き","Basil grilled chicken"),T("ポークビーンズ","Pork and beans"),T("キャベツのスープ","Cabbage soup"),M,T("クリスマスムース","Christmas mousse"),"both"),
+  day(25,null,T("豚丼","Pork rice bowl"),T("白菜の磯香和え","Napa cabbage with nori"),T("ほうれん草の味噌汁","Spinach miso soup"),M,T("リンゴゼリー","Apple jelly"),"spoon"),
+  day(26,R,T("カレー","Curry"),T("ヨーグルト","Yogurt"),VS,B,T("マリービスケット","Marie biscuits"),"spoon"),
+  day(28,R,T("マーボ豆腐","Mapo tofu"),T("中華サラダ","Chinese-style salad"),T("白菜のスープ","Napa cabbage soup"),M,T("源氏パイ","Puff pastry hearts (Genji Pie)"),"spoon")
+ ],
+ notes:[T("献立は材料の都合などで変更になる場合があります。","The menu may change depending on ingredients."),
+  T("午前のおやつに、2歳児は牛乳、2歳児未満は牛乳とおやつがあります。","Morning snack: 2-year-olds get milk; under-2s get milk and a snack."),
+  T("アレルギー対応の必要な食品は除去食を用意しますのでお知らせください。","Allergen-free meals are prepared on request; please tell the nursery.")],
+ nutrition:{kcal:"537",protein:"21.5",fat:"18.2",salt:"1.9"},
+ letter:T("朝夕の寒さが厳しくなってきました。風邪をひきやすい季節です。からだを温めてくれる根菜類や、ビタミンたっぷりの葉野菜、免疫力を高めてくれるきのこなどで風邪予防をしましょう。","Mornings and evenings are getting cold, and colds spread easily now. Root vegetables warm the body, leafy greens are full of vitamins, and mushrooms help immunity, so let's use them to prevent colds.")
+};
+
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const t=o=>o?`<span class="ja">${esc(o.ja)}</span><span class="en">${esc(o.en)}</span>`:"";
+const pad=n=>String(n).padStart(2,"0");
+const ymOf=dt=>dt.getFullYear()+"-"+pad(dt.getMonth()+1);
+const LS="hoikuen-menus-v1";
+let months={},cur=null,db=null,lang="both",draft=null;
+try{Object.assign(months,JSON.parse(localStorage.getItem(LS)||"{}"))}catch(e){}
+if(!months[DEC.ym])months[DEC.ym]=structuredClone(DEC);
+const keepLocal=()=>{try{localStorage.setItem(LS,JSON.stringify(months))}catch(e){}};
+
+const ICON={
+ spoon:`<g class="fill"><ellipse cx="50" cy="38" rx="24" ry="34"/><rect x="44" y="66" width="12" height="70" rx="6"/></g><ellipse cx="42" cy="28" rx="7" ry="12" fill="#fff" opacity=".45"/>`,
+ fork:`<g class="fill"><rect x="26" y="4" width="8" height="40" rx="4"/><rect x="39" y="4" width="8" height="40" rx="4"/><rect x="53" y="4" width="8" height="40" rx="4"/><rect x="66" y="4" width="8" height="40" rx="4"/><path d="M26 38h48v6c0 14-10 24-18 26v-0H44c-8-2-18-12-18-26z"/><rect x="44" y="62" width="12" height="74" rx="6"/></g>`,
+ both:`<g class="fill" transform="translate(-14 0) scale(.62) translate(14 40)"><ellipse cx="50" cy="38" rx="24" ry="34"/><rect x="44" y="66" width="12" height="70" rx="6"/></g><g class="fill" transform="translate(36 0) scale(.62) translate(14 40)"><rect x="26" y="4" width="8" height="40" rx="4"/><rect x="39" y="4" width="8" height="40" rx="4"/><rect x="53" y="4" width="8" height="40" rx="4"/><rect x="66" y="4" width="8" height="40" rx="4"/><path d="M26 38h48v6c0 14-10 24-18 26H44c-8-2-18-12-18-26z"/><rect x="44" y="62" width="12" height="74" rx="6"/></g>`,
+ none:`<g class="fill"><rect x="12" y="44" width="76" height="56" rx="12" opacity=".35"/><rect x="8" y="36" width="84" height="14" rx="7"/></g><path d="M20 120 80 20" stroke="currentColor" stroke-width="8" stroke-linecap="round" opacity=".5"/>`
+};
+const icon=(u,cls="ico")=>`<svg class="${cls} u-${u}" viewBox="0 0 100 140" aria-hidden="true">${ICON[u]||ICON.none}</svg>`;
+
+const find=dt=>{const m=months[ymOf(dt)];return m&&m.days.find(x=>x.d===dt.getDate())};
+const dlabel=(dt,l)=>l==="ja"?`${dt.getMonth()+1}月${dt.getDate()}日（${WD.ja[dt.getDay()]}）`:`${WD.en[dt.getDay()]} ${dt.getDate()} ${dt.toLocaleString("en",{month:"short"})}`;
+const mainOf=x=>x.event||x.main;
+
+function card(dt,x,whenEn,whenJa,big){
+ const u=x?x.utensil:"none";
+ const verdict=u==="none"?`${U.none.en}<span class="ja">${U.none.ja}</span>`:`Pack a ${esc(U[u].en.toLowerCase())}<span class="ja">${esc(U[u].ja)}を持たせてください</span>`;
+ return `<div class="card${big?" big":""}">${icon(u)}<div><div class="when">${esc(whenEn)} · ${esc(whenJa)} — ${esc(dlabel(dt,"en"))} / ${esc(dlabel(dt,"ja"))}</div>
+ <div class="verdict">${verdict}</div><div class="dish">${x?t(mainOf(x)):'<span class="en">No menu for this day</span><span class="ja">献立なし</span>'}</div></div></div>`;
+}
+function renderCards(){
+ const now=new Date();now.setHours(0,0,0,0);
+ let next=null,nd=null;
+ for(let i=1;i<=21&&!next;i++){const d=new Date(now);d.setDate(d.getDate()+i);const x=find(d);if(x&&x.utensil!=="none"){next=x;nd=d}}
+ const isTom=nd&&(nd-now)/864e5===1;
+ const nextCard=next?card(nd,next,isTom?"Tomorrow":"Next lunch",isTom?"明日":"次の給食",true):`<div class="card big">${icon("none")}<div><div class="verdict">No upcoming menu<span class="ja">次の献立がありません</span></div><div class="dish">Upload next month's menu below. · 下から来月の献立を追加してください。</div></div></div>`;
+ $("#cards").innerHTML=nextCard+card(now,find(now),"Today","今日",false);
+}
+function renderMonths(){
+ const keys=Object.keys(months).sort();
+ $("#month").innerHTML=keys.map(k=>`<option value="${esc(k)}"${k===cur?" selected":""}>${esc(k.replace("-"," / "))}</option>`).join("");
+}
+function renderTable(){
+ const m=months[cur];if(!m)return;
+ const [y,mo]=cur.split("-").map(Number);
+ $("#mtitle").innerHTML=`${esc(new Date(y,mo-1,1).toLocaleString("en",{month:"long",year:"numeric"}))} · ${y}年${mo}月`;
+ const now=new Date();now.setHours(0,0,0,0);
+ $("#tbl tbody").innerHTML=m.days.map((x,i)=>{
+  const dt=new Date(y,mo-1,x.d);
+  const cls=[+dt===+now?"today":"",dt<now?"past":"",x.event?"event":""].join(" ");
+  const dcell=`<td class="d">${x.d} ${esc(WD.en[dt.getDay()])}<span>${esc(WD.ja[dt.getDay()])}曜日</span></td>`;
+  const sel=`<td><span class="pill">${icon(x.utensil,"")}<select data-i="${i}" aria-label="Utensil for day ${x.d}">${Object.keys(U).map(k=>`<option value="${k}"${k===x.utensil?" selected":""}>${esc(U[k].en)} · ${esc(U[k].ja)}</option>`).join("")}</select></span></td>`;
+  if(x.event)return `<tr class="${cls}">${dcell}${sel}<td colspan="4">${t(x.event)}</td></tr>`;
+  const main=(x.staple?t(x.staple)+'<i class="gap"></i>':"")+t(x.main);
+  return `<tr class="${cls}">${dcell}${sel}<td>${main}</td><td>${t(x.side)}</td><td>${t(x.soup)}<i class="gap"></i><span class="small">${t(x.drink)}</span></td><td>${t(x.snack)}</td></tr>`;
+ }).join("");
+ const n=m.nutrition||{};
+ $("#info").innerHTML=`<h2>Notes from the nursery · 園からのお知らせ</h2><div class="grid2">
+  <div class="box">${(m.notes||[]).map(x=>`<p>${t(x)}</p>`).join("")}</div>
+  <div class="box"><p><b>Daily average · 今月の平均</b></p><div class="nut">
+   <div><b>${esc(n.kcal)}</b>kcal · エネルギー</div><div><b>${esc(n.protein)} g</b>Protein · タンパク質</div><div><b>${esc(n.fat)} g</b>Fat · 脂質</div><div><b>${esc(n.salt)} g</b>Salt · 塩分</div></div></div>
+  ${m.letter?`<div class="box"><p><b>Lunch newsletter · 給食だより</b></p><p>${t(m.letter)}</p></div>`:""}</div>`;
+}
+function render(){
+ if(!cur||!months[cur]){const k=ymOf(new Date());cur=months[k]?k:Object.keys(months).sort().pop()}
+ renderCards();renderMonths();renderTable();
+}
+async function save(m){
+ months[m.ym]=m;keepLocal();
+ if(db){try{await db.doc("menus/"+m.ym).set(m);return true}catch(e){$("#dbstate").textContent="Could not save to the server: "+(e.message||e)}}
+ return false;
+}
+
+document.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{
+ lang=b.dataset.lang;document.body.className=lang==="both"?"both":"lang-"+lang;
+ document.querySelectorAll(".seg button").forEach(o=>o.setAttribute("aria-pressed",o===b));
+}));
+$("#month").addEventListener("change",e=>{cur=e.target.value;renderTable()});
+$("#tbl").addEventListener("change",e=>{
+ const s=e.target.closest("select[data-i]");if(!s)return;
+ const m=structuredClone(months[cur]);m.days[+s.dataset.i].utensil=s.value;save(m);render();
+});
+
+// ---- photo upload → Claude ----
+function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,2000/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("Could not read the image")),"image/jpeg",.88);URL.revokeObjectURL(img.src)};img.onerror=()=>rej(new Error("Could not open this image"));img.src=URL.createObjectURL(file)})}
+function prompt(){
+ const prefs=[];for(const m of Object.values(months))for(const x of m.days)if(x.main)prefs.push(`${x.main.ja} → ${x.utensil}`);
+ return `You read a photo of a Japanese nursery school (保育園) monthly lunch menu (予定献立表) and return JSON only.
+Year: the sheet may show 令和N年度 (a fiscal year). Reiwa N = ${"2018"}+N. For months April–December the year is 2018+N; for January–March it is 2019+N.
+Return: {"ym":"YYYY-MM","school":"name or empty","days":[{"d":day number,"staple":{"ja","en"}|null,"main":{"ja","en"},"side":{"ja","en"},"soup":{"ja","en"},"drink":{"ja","en"},"snack":{"ja","en"},"utensil":"spoon"|"fork"|"both"}], "notes":[{"ja","en"}], "nutrition":{"kcal","protein","fat","salt"} (numbers as strings, "" if absent), "letter":{"ja","en"}|null}
+A day with an event and no meals: {"d":n,"event":{"ja","en"},"utensil":"none"}. When the staple and main share one merged cell (e.g. ラーメン, 丼, パスタ), set staple null and put the dish in main.
+Copy the Japanese exactly as printed. English: short, natural dish names a parent understands; keep brand snack names with a description, e.g. "Cream biscuits (Bisco)".
+Utensil: spoon for curry, rice bowls (丼), mapo tofu, mixed rice, soft or crumbly dishes eaten with rice, stews; fork for noodles, pasta, ramen, udon, yakisoba, meatballs, fried or grilled meat or fish pieces, nuggets, bread-roll meals; both when the day's staple needs a spoon and the main needs a fork. This parent's earlier choices, follow them for the same or similar dishes:
+${prefs.slice(-60).join("\n")}`;
+}
+let sample=null;
+$("#file").addEventListener("change",async e=>{
+ const f=e.target.files[0];e.target.value="";if(!f)return;
+ const st=$("#ustatus");
+ if(!sample){st.textContent="Reading photos needs Claude, which is not available in this view. · この画面では読み取りできません。";return}
+ st.textContent="Reading the menu… this takes about a minute. · 読み取り中…";
+ try{
+  const blob=await shrink(f);
+  const v=await sample.json(prompt(),{images:[blob],modelTier:"complex"});
+  if(!v||!/^\d{4}-\d{2}$/.test(v.ym)||!Array.isArray(v.days))throw new Error("The menu could not be read. Try a sharper, straight-on photo.");
+  v.days=v.days.filter(x=>x&&Number.isInteger(x.d)).sort((a,b)=>a.d-b.d).map(x=>({...x,utensil:U[x.utensil]?x.utensil:(x.event?"none":"spoon")}));
+  draft=v;st.textContent=`Read ${v.days.length} days. Check below, then save. · 確認して保存してください。`;showDraft();
+ }catch(err){st.textContent=(err.code==="rate_limited"?"Too many requests, try again in a few minutes. ":"")+(err.message||String(err))}
+});
+function showDraft(){
+ if(!draft){$("#preview").innerHTML="";return}
+ $("#preview").innerHTML=`<div class="box"><div class="bar"><h2>Check before saving · 保存前の確認</h2>
+ <label>Month · 月 <input type="month" id="dym" value="${esc(draft.ym)}"></label></div>
+ <table class="stack"><thead><tr><th>Day</th><th>Pack</th><th>Main</th><th>Snack</th></tr></thead><tbody>
+ ${draft.days.map((x,i)=>`<tr><td class="d">${x.d}</td><td><select data-di="${i}" aria-label="Utensil for day ${x.d}">${Object.keys(U).map(k=>`<option value="${k}"${k===x.utensil?" selected":""}>${esc(U[k].en)} · ${esc(U[k].ja)}</option>`).join("")}</select></td><td>${x.event?t(x.event):(x.staple?t(x.staple)+'<i class="gap"></i>':"")+t(x.main)}</td><td>${t(x.snack)}</td></tr>`).join("")}
+ </tbody></table><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px"><button class="btn" id="dsave">Save this month · 保存</button><button class="btn alt" id="dcancel">Discard · 破棄</button></div></div>`;
+}
+$("#preview").addEventListener("change",e=>{
+ if(e.target.dataset.di)draft.days[+e.target.dataset.di].utensil=e.target.value;
+ if(e.target.id==="dym")draft.ym=e.target.value;
+});
+$("#preview").addEventListener("click",async e=>{
+ if(e.target.id==="dcancel"){draft=null;showDraft();$("#ustatus").textContent=""}
+ if(e.target.id==="dsave"){
+  if(!/^\d{4}-\d{2}$/.test(draft.ym))return;
+  if(months[draft.ym]&&!e.target.dataset.sure){e.target.dataset.sure=1;e.target.textContent="Replace the saved "+draft.ym+"? Tap again · 上書きする";return}
+  e.target.disabled=true;const ok=await save(draft);
+  $("#ustatus").textContent=ok?"Saved. Reminders will use it. · 保存しました。":"Saved on this device only. · この端末にのみ保存しました。";
+  cur=draft.ym;draft=null;showDraft();render();
+ }
+});
+
+render();
+
+claude.use("sample").then(s=>{sample=s;if(!s)$("#upl").style.display="none"}).catch(()=>{});
+const tmo=setTimeout(()=>{$("#dbstate").textContent="Saved menus could not load; showing the copy on this device."},10000);
+claude.use("db").then(d=>{
+ db=d;if(!d){clearTimeout(tmo);$("#dbstate").textContent="Sign in to save menus for reminders. Showing the copy on this device.";return}
+ d.collection("menus").onSnapshot(s=>{
+  clearTimeout(tmo);
+  for(const doc of s.docs){const v=doc.data();if(v&&v.ym&&Array.isArray(v.days))months[v.ym]=structuredClone(v)}
+  keepLocal();
+  $("#dbstate").textContent=`Saved months: ${Object.keys(months).sort().join(", ")}. Menus are kept in this artifact's storage, which the reminder reads.`;
+  render();
+ },err=>{clearTimeout(tmo);$("#dbstate").textContent="Could not load saved menus: "+(err.message||err)});
+}).catch(()=>{});
+}
+</script>
+</body>
+</html>

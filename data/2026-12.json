@@ -1,0 +1,658 @@
+{
+    "ym": "2026-12",
+    "school": "島名保育園",
+    "days": [
+        {
+            "d": 1,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "豚ニラ玉",
+                "en": "Pork and garlic-chive omelette"
+            },
+            "side": {
+                "ja": "キャベツの昆布和え",
+                "en": "Cabbage with kelp"
+            },
+            "soup": {
+                "ja": "大根の味噌汁",
+                "en": "Daikon miso soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "揚げパン",
+                "en": "Sugar fried bread"
+            },
+            "utensil": "spoon"
+        },
+        {
+            "d": 2,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "回鍋肉",
+                "en": "Twice-cooked pork"
+            },
+            "side": {
+                "ja": "じゃこ和え",
+                "en": "Greens with baby sardines"
+            },
+            "soup": {
+                "ja": "わかめスープ",
+                "en": "Wakame seaweed soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "おふラスク",
+                "en": "Wheat-gluten rusks"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 3,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "野菜の味噌煮",
+                "en": "Vegetables simmered in miso"
+            },
+            "side": {
+                "ja": "納豆",
+                "en": "Natto (fermented soybeans)"
+            },
+            "soup": {
+                "ja": "じゃが芋の味噌汁",
+                "en": "Potato miso soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "ピザ",
+                "en": "Pizza"
+            },
+            "utensil": "spoon"
+        },
+        {
+            "d": 4,
+            "staple": null,
+            "main": {
+                "ja": "和風パスタ",
+                "en": "Japanese-style pasta"
+            },
+            "side": {
+                "ja": "じゃが芋の胡麻サラダ",
+                "en": "Potato sesame salad"
+            },
+            "soup": {
+                "ja": "小松菜のスープ",
+                "en": "Komatsuna greens soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "雪の宿せんべい",
+                "en": "Sweet rice crackers (Yuki-no-Yado)"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 5,
+            "event": {
+                "ja": "♪クリスマス発表会♪",
+                "en": "Christmas recital"
+            },
+            "utensil": "none"
+        },
+        {
+            "d": 7,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "豚肉ごぼう",
+                "en": "Pork with burdock root"
+            },
+            "side": {
+                "ja": "大根とツナのサラダ",
+                "en": "Daikon and tuna salad"
+            },
+            "soup": {
+                "ja": "なめこの味噌汁",
+                "en": "Nameko mushroom miso soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "豆腐ドーナツ",
+                "en": "Tofu doughnuts"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 8,
+            "staple": null,
+            "main": {
+                "ja": "味噌ラーメン",
+                "en": "Miso ramen"
+            },
+            "side": {
+                "ja": "しゅうまい",
+                "en": "Shumai dumplings"
+            },
+            "soup": {
+                "ja": "みかん",
+                "en": "Mandarin orange"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "塩昆布おにぎり",
+                "en": "Salted-kelp rice ball"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 9,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "ミートボール",
+                "en": "Meatballs"
+            },
+            "side": {
+                "ja": "三色和え",
+                "en": "Three-colour vegetable salad"
+            },
+            "soup": {
+                "ja": "チンゲン菜のスープ",
+                "en": "Bok choy soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "ぽたぽた焼き",
+                "en": "Sweet rice crackers (Potapota-yaki)"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 10,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "さばの味噌煮",
+                "en": "Mackerel simmered in miso"
+            },
+            "side": {
+                "ja": "ポテトサラダ",
+                "en": "Potato salad"
+            },
+            "soup": {
+                "ja": "けんちん汁",
+                "en": "Kenchin vegetable and tofu soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "ジャムサンド",
+                "en": "Jam sandwich"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 11,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "唐揚げネギソース",
+                "en": "Fried chicken with green-onion sauce"
+            },
+            "side": {
+                "ja": "もやしのじゃこ和え",
+                "en": "Bean sprouts with baby sardines"
+            },
+            "soup": {
+                "ja": "玉葱の味噌汁",
+                "en": "Onion miso soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "かっぱえびせん",
+                "en": "Shrimp chips (Kappa Ebisen)"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 12,
+            "staple": null,
+            "main": {
+                "ja": "焼きそば",
+                "en": "Yakisoba fried noodles"
+            },
+            "side": {
+                "ja": "ぶどうゼリー",
+                "en": "Grape jelly"
+            },
+            "soup": {
+                "ja": "野菜スープ",
+                "en": "Vegetable soup"
+            },
+            "drink": {
+                "ja": "麦茶",
+                "en": "Barley tea"
+            },
+            "snack": {
+                "ja": "ビスコ",
+                "en": "Cream biscuits (Bisco)"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 14,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "筑前煮",
+                "en": "Chikuzen-ni (chicken and root vegetables)"
+            },
+            "side": {
+                "ja": "さつま芋サラダ",
+                "en": "Sweet potato salad"
+            },
+            "soup": {
+                "ja": "小松菜の味噌汁",
+                "en": "Komatsuna miso soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "マカロニみたらし",
+                "en": "Macaroni with sweet soy glaze"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 15,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "チキンカレー",
+                "en": "Chicken curry"
+            },
+            "side": {
+                "ja": "大根のカニカマサラダ",
+                "en": "Daikon and crab-stick salad"
+            },
+            "soup": {
+                "ja": "白菜のスープ",
+                "en": "Napa cabbage soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "ばかうけ",
+                "en": "Rice crackers (Bakauke)"
+            },
+            "utensil": "spoon"
+        },
+        {
+            "d": 16,
+            "staple": null,
+            "main": {
+                "ja": "あんかけうどん",
+                "en": "Udon in thick savoury sauce"
+            },
+            "side": {
+                "ja": "大豆の五目煮",
+                "en": "Soybeans simmered with vegetables"
+            },
+            "soup": {
+                "ja": "みかん缶",
+                "en": "Canned mandarin oranges"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "誕生会（ほうれん草のケーキ）",
+                "en": "Birthday party (spinach cake)"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 17,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "五目豆腐",
+                "en": "Tofu simmered with vegetables"
+            },
+            "side": {
+                "ja": "青菜とツナの香味和え",
+                "en": "Greens and tuna, aromatic dressing"
+            },
+            "soup": {
+                "ja": "もやしのスープ",
+                "en": "Bean sprout soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "いももち",
+                "en": "Potato mochi"
+            },
+            "utensil": "spoon"
+        },
+        {
+            "d": 18,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "カジキマグロの立田揚げ",
+                "en": "Tatsuta-fried swordfish"
+            },
+            "side": {
+                "ja": "切り干し大根のサラダ",
+                "en": "Dried daikon salad"
+            },
+            "soup": {
+                "ja": "白菜の味噌汁",
+                "en": "Napa cabbage miso soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "チョイス",
+                "en": "Biscuits (Choice)"
+            },
+            "utensil": "fork"
+        },
+        {
+            "d": 19,
+            "staple": null,
+            "main": {
+                "ja": "焼肉丼",
+                "en": "Grilled beef rice bowl"
+            },
+            "side": {
+                "ja": "オレンジゼリー",
+                "en": "Orange jelly"
+            },
+            "soup": {
+                "ja": "野菜スープ",
+                "en": "Vegetable soup"
+            },
+            "drink": {
+                "ja": "麦茶",
+                "en": "Barley tea"
+            },
+            "snack": {
+                "ja": "サラダせんべい",
+                "en": "Salted rice crackers"
+            },
+            "utensil": "spoon"
+        },
+        {
+            "d": 21,
+            "staple": null,
+            "main": {
+                "ja": "中華丼",
+                "en": "Chinese-style rice bowl"
+            },
+            "side": {
+                "ja": "わかめサラダ",
+                "en": "Wakame salad"
+            },
+            "soup": {
+                "ja": "豆腐のスープ",
+                "en": "Tofu soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "マシュマロサンド",
+                "en": "Marshmallow sandwich"
+            },
+            "utensil": "spoon"
+        },
+        {
+            "d": 22,
+            "staple": null,
+            "main": {
+                "ja": "三色丼",
+                "en": "Three-colour rice bowl"
+            },
+            "side": {
+                "ja": "南瓜のサラダ",
+                "en": "Pumpkin salad"
+            },
+            "soup": {
+                "ja": "ほうれん草の味噌汁",
+                "en": "Spinach miso soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "フライドポテト",
+                "en": "French fries"
+            },
+            "utensil": "spoon"
+        },
+        {
+            "d": 23,
+            "staple": {
+                "ja": "混ぜご飯",
+                "en": "Mixed rice"
+            },
+            "main": {
+                "ja": "豆腐のナゲット",
+                "en": "Tofu nuggets"
+            },
+            "side": {
+                "ja": "バナナ",
+                "en": "Banana"
+            },
+            "soup": {
+                "ja": "ちゃんこ鍋",
+                "en": "Chanko hot pot"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "ちんすこう",
+                "en": "Okinawan shortbread (chinsuko)"
+            },
+            "utensil": "both"
+        },
+        {
+            "d": 24,
+            "staple": {
+                "ja": "ロールパン",
+                "en": "Bread roll"
+            },
+            "main": {
+                "ja": "鶏のバジル焼き",
+                "en": "Basil grilled chicken"
+            },
+            "side": {
+                "ja": "ポークビーンズ",
+                "en": "Pork and beans"
+            },
+            "soup": {
+                "ja": "キャベツのスープ",
+                "en": "Cabbage soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "クリスマスムース",
+                "en": "Christmas mousse"
+            },
+            "utensil": "both"
+        },
+        {
+            "d": 25,
+            "staple": null,
+            "main": {
+                "ja": "豚丼",
+                "en": "Pork rice bowl"
+            },
+            "side": {
+                "ja": "白菜の磯香和え",
+                "en": "Napa cabbage with nori"
+            },
+            "soup": {
+                "ja": "ほうれん草の味噌汁",
+                "en": "Spinach miso soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "リンゴゼリー",
+                "en": "Apple jelly"
+            },
+            "utensil": "spoon"
+        },
+        {
+            "d": 26,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "カレー",
+                "en": "Curry"
+            },
+            "side": {
+                "ja": "ヨーグルト",
+                "en": "Yogurt"
+            },
+            "soup": {
+                "ja": "野菜スープ",
+                "en": "Vegetable soup"
+            },
+            "drink": {
+                "ja": "麦茶",
+                "en": "Barley tea"
+            },
+            "snack": {
+                "ja": "マリービスケット",
+                "en": "Marie biscuits"
+            },
+            "utensil": "spoon"
+        },
+        {
+            "d": 28,
+            "staple": {
+                "ja": "ご飯",
+                "en": "Rice"
+            },
+            "main": {
+                "ja": "マーボ豆腐",
+                "en": "Mapo tofu"
+            },
+            "side": {
+                "ja": "中華サラダ",
+                "en": "Chinese-style salad"
+            },
+            "soup": {
+                "ja": "白菜のスープ",
+                "en": "Napa cabbage soup"
+            },
+            "drink": {
+                "ja": "牛乳",
+                "en": "Milk"
+            },
+            "snack": {
+                "ja": "源氏パイ",
+                "en": "Puff pastry hearts (Genji Pie)"
+            },
+            "utensil": "spoon"
+        }
+    ],
+    "notes": [
+        {
+            "ja": "献立は材料の都合などで変更になる場合があります。",
+            "en": "The menu may change depending on ingredients."
+        },
+        {
+            "ja": "午前のおやつに、2歳児は牛乳、2歳児未満は牛乳とおやつがあります。",
+            "en": "Morning snack: 2-year-olds get milk; under-2s get milk and a snack."
+        },
+        {
+            "ja": "アレルギー対応の必要な食品は除去食を用意しますのでお知らせください。",
+            "en": "Allergen-free meals are prepared on request; please tell the nursery."
+        }
+    ],
+    "nutrition": {
+        "kcal": "537",
+        "protein": "21.5",
+        "fat": "18.2",
+        "salt": "1.9"
+    },
+    "letter": {
+        "ja": "朝夕の寒さが厳しくなってきました。風邪をひきやすい季節です。からだを温めてくれる根菜類や、ビタミンたっぷりの葉野菜、免疫力を高めてくれるきのこなどで風邪予防をしましょう。",
+        "en": "Mornings and evenings are getting cold, and colds spread easily now. Root vegetables warm the body, leafy greens are full of vitamins, and mushrooms help immunity, so let's use them to prevent colds."
+    }
+}
