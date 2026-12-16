@@ -303,10 +303,11 @@ $("#preview").addEventListener("click",async e=>{
 
 render();
 
-claude.use("sample").then(s=>{sample=s;if(!s)$("#upl").style.display="none"}).catch(()=>{});
+const use=n=>typeof claude!=="undefined"&&claude.use?claude.use(n):Promise.resolve(null);
+use("sample").then(s=>{sample=s;if(!s)$("#upl").style.display="none"}).catch(()=>{});
 const tmo=setTimeout(()=>{$("#dbstate").textContent="Saved menus could not load; showing the copy on this device."},10000);
-claude.use("db").then(d=>{
- db=d;if(!d){clearTimeout(tmo);$("#dbstate").textContent="Sign in to save menus for reminders. Showing the copy on this device.";return}
+use("db").then(d=>{
+ db=d;if(!d){clearTimeout(tmo);$("#dbstate").textContent=typeof claude==="undefined"?"Running outside Claude: changes stay on this device. Photo upload and saving for reminders work in the Claude app version.":"Sign in to save menus for reminders. Showing the copy on this device.";return}
  d.collection("menus").onSnapshot(s=>{
   clearTimeout(tmo);
   for(const doc of s.docs){const v=doc.data();if(v&&v.ym&&Array.isArray(v.days))months[v.ym]=structuredClone(v)}

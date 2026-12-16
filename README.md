@@ -26,6 +26,7 @@ Bilingual (English / 日本語) helper for nursery parents: shows the monthly lu
 index.html          The app: one self-contained page (HTML, CSS, JS)
 data/2026-12.json   December 2026 menu, the format each month is saved in
 docs/reminder.md    The nightly reminder's schedule and instructions
+render.yaml         Render Blueprint (static site)
 ```
 
 ## How it runs
@@ -36,6 +37,12 @@ The page is hosted as a Claude artifact. It uses two artifact capabilities:
 - `sample` with images: sends the uploaded menu photo to Claude to read and translate.
 
 Without them (for example opened as a plain file) it still shows the built-in December menu, and keeps changes in the browser only.
+
+## Deploy on Render
+
+`render.yaml` is a Render Blueprint for a static site (no build step). In Render: **New → Blueprint**, pick this repo, apply.
+
+The Render copy shows the built-in December menu with all views and the language switch, and keeps your spoon or fork changes in the browser. Photo upload, shared saving and the nightly reminder need the Claude-hosted app, since they use Claude's artifact storage and image reading.
 
 ## Month data format
 
