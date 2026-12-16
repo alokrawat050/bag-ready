@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Bag Ready · 持ち物チェック</title>
-<meta name="claude:search" content="A bilingual English and Japanese nursery school lunch menu that tells a parent whether to pack a spoon or a fork each day. It shows today's and the next lunch with a large spoon or fork drawing, the whole month as a list, and lets you upload a photo of the next printed menu to read it in. Like a school lunch calendar or kondate-hyo reminder.">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#d9412b">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -118,7 +117,7 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
     <h2>Add next month's menu · 来月の献立を追加</h2>
     <div class="grid2">
       <div class="box">
-        <p>Take a photo of the printed 予定献立表 and upload it. Claude reads it, translates every dish and suggests spoon or fork for each day. Check it, then save.</p>
+        <p>Take a photo of the printed 予定献立表 and upload it. The app reads it, translates every dish and suggests spoon or fork for each day. Check it, then save.</p>
         <p class="ja">配られた献立表の写真をアップロードすると、料理を読み取り、英訳し、スプーンかフォークかを提案します。</p>
         <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:12px">
           <label class="btn" id="upl">Upload photo · 写真を選ぶ<input type="file" id="file" accept="image/*"></label>
@@ -139,8 +138,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
   <section>
     <h2>Reminders · 通知</h2>
     <div class="box">
-      <div id="remclaude">
-        <p>A reminder reaches your phone through the Claude app every evening before a lunch day, in English and Japanese, for example: “Tomorrow (Thu 17): pack a SPOON 🥄 · 明日はスプーンを持たせてください”. It reads the menu saved in Bag Ready, so upload each new month and it carries on.</p>
+      <div id="remhosted">
+        <p>A reminder reaches your phone every evening before a lunch day, in English and Japanese, for example: “Tomorrow (Thu 17): pack a SPOON 🥄 · 明日はスプーンを持たせてください”. It reads the menu saved in Bag Ready, so upload each new month and it carries on.</p>
       </div>
       <div id="srv" hidden>
         <p>Every evening at the time below, Bag Ready checks tomorrow's lunch and sends a notification in English and Japanese to each device where notifications are on. Nothing is sent on days without lunch.</p>
@@ -287,7 +286,7 @@ $("#tbl").addEventListener("change",e=>{
  const m=structuredClone(months[cur]);m.days[+s.dataset.i].utensil=s.value;save(m);render();
 });
 
-// ---- photo upload → Claude ----
+// ---- photo upload ----
 function shrink(file){return new Promise((res,rej)=>{const img=new Image();img.onload=()=>{const k=Math.min(1,2000/Math.max(img.width,img.height));const c=document.createElement("canvas");c.width=Math.round(img.width*k);c.height=Math.round(img.height*k);c.getContext("2d").drawImage(img,0,0,c.width,c.height);c.toBlob(b=>b?res(b):rej(new Error("Could not read the image")),"image/jpeg",.88);URL.revokeObjectURL(img.src)};img.onerror=()=>rej(new Error("Could not open this image"));img.src=URL.createObjectURL(file)})}
 function prompt(){
  const prefs=[];for(const m of Object.values(months))for(const x of m.days)if(x.main)prefs.push(`${x.main.ja} → ${x.utensil}`);
@@ -303,7 +302,7 @@ let sample=null;
 $("#file").addEventListener("change",async e=>{
  const f=e.target.files[0];e.target.value="";if(!f)return;
  const st=$("#ustatus");
- if(!sample&&!srv){st.textContent="Reading photos needs Claude, which is not available in this view. · この画面では読み取りできません。";return}
+ if(!sample&&!srv){st.textContent="Reading photos isn't available here. · この画面では読み取りできません。";return}
  st.textContent="Reading the menu… this takes about a minute. · 読み取り中…";
  try{
   const blob=await shrink(f);
@@ -426,8 +425,8 @@ use("db").then(d=>{
 }else{
  fetch("api/health").then(r=>r.ok?r.json():null).then(h=>{
   if(!h||!h.ok)throw new Error("no server");
-  srv=true;$("#remclaude").hidden=true;$("#srv").hidden=false;
-  if(!h.ai){$("#upl").style.display="none";$("#ustatus").textContent="Photo reading is off: set ANTHROPIC_API_KEY on the server."}
+  srv=true;$("#remhosted").hidden=true;$("#srv").hidden=false;
+  if(!h.ai){$("#upl").style.display="none";$("#ustatus").textContent="Photo reading is turned off. New months are added for you. · 献立は管理者が追加します。"}
   if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
   return loadServer();
  }).catch(e=>{

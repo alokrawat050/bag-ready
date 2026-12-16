@@ -1,5 +1,5 @@
 // Bag Ready · 持ち物チェック: server for Render.
-// Serves the PWA, stores menus, reads menu photos with Claude, sends web push reminders.
+// Serves the PWA, stores menus, reads menu photos with AI, sends web push reminders.
 import express from "express";
 import crypto from "node:crypto";
 import fs from "node:fs/promises";
@@ -116,7 +116,7 @@ async function sendToAll(msg) {
   return { sent, subscribers: subs.length };
 }
 
-// ---------- menu photo reading with Claude ----------
+// ---------- menu photo reading ----------
 const anthropic = process.env.ANTHROPIC_API_KEY ? new Anthropic() : null;
 const TEXT = { type: "object", additionalProperties: false, required: ["ja", "en"], properties: { ja: { type: "string" }, en: { type: "string" } } };
 const TEXT_OR_NULL = { anyOf: [TEXT, { type: "null" }] };
@@ -166,7 +166,7 @@ ${prefs.slice(-80).join("\n")}`;
     ] }],
   }).finalMessage();
 
-  if (msg.stop_reason === "refusal") throw Object.assign(new Error("Claude declined to read this image."), { status: 422 });
+  if (msg.stop_reason === "refusal") throw Object.assign(new Error("This image could not be read."), { status: 422 });
   if (msg.stop_reason === "max_tokens") throw Object.assign(new Error("The menu was too long to read in one go."), { status: 422 });
   const text = msg.content.filter(b => b.type === "text").map(b => b.text).join("");
   const v = JSON.parse(text);

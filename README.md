@@ -7,7 +7,7 @@ Bilingual (English / 日本語) helper for nursery parents: shows the monthly lu
 - **Next lunch at a glance**: a big spoon / fork card for the next lunch day and for today.
 - **Full month menu** in English, Japanese or both: staple, main dish, side, soup, drink, snack, plus the nursery's notes, nutrition and newsletter.
 - **Change any day**: switch spoon / fork / both / no lunch. Your choices are saved and used by the reminder.
-- **Add next month from a photo**: upload the printed 予定献立表. Claude reads it, translates every dish and suggests a utensil for each day, learning from your earlier choices. Review, then save.
+- **Add next month from a photo**: upload the printed 予定献立表. The app reads it, translates every dish and suggests a utensil for each day, learning from your earlier choices. Review, then save.
 - **Installable app (PWA)** with a nightly push reminder at the time you choose, in both languages:
   > Tomorrow (Thu 17 Dec): pack a SPOON 🥄 — Tofu simmered with vegetables
   > 明日（12月17日・木）はスプーンを持たせてください — 五目豆腐
@@ -24,7 +24,7 @@ Bilingual (English / 日本語) helper for nursery parents: shows the monthly lu
 
 ```
 server.js                    Node server: API, storage, photo reading, web push, reminder timing
-public/index.html            The app (also runs as a Claude artifact)
+public/index.html            The app
 public/sw.js                 Service worker: offline use and notifications
 public/manifest.webmanifest  PWA manifest (install to Home Screen)
 public/icons/                App icons
@@ -38,7 +38,7 @@ docs/reminder.md             How the reminder works
 
 1. In Render: **New → Blueprint**, pick this repo, apply. It creates the `bag-ready` web service (free plan, no database).
 2. Render asks for `APP_PASSCODE`: any passcode for your family. The app asks for it once per device.
-   - Optional: add `ANTHROPIC_API_KEY` (a Claude API key from console.anthropic.com) under **Environment** to turn on photo upload in the app. Without it, new months are added as `data/YYYY-MM.json` in this repo.
+   - Optional: add `ANTHROPIC_API_KEY` (an API key from console.anthropic.com) under **Environment** to turn on photo upload in the app. Without it, new months are added as `data/YYYY-MM.json` in this repo.
 3. After the deploy, open the service's **Environment** tab and copy the generated `CRON_SECRET`.
 4. In GitHub: **Settings → Secrets and variables → Actions → New repository secret**, add:
    - `APP_URL`: the Render URL, e.g. `https://bag-ready.onrender.com`
@@ -66,10 +66,6 @@ npm install
 APP_PASSCODE=test CRON_SECRET=test ANTHROPIC_API_KEY=... npm start
 # open http://localhost:3000
 ```
-
-## Claude artifact version
-
-The same page also runs as a Claude artifact. There it uses artifact capabilities instead of the server: `db` stores one document per month at `menus/YYYY-MM`, and `sample` with images reads the uploaded photo. A Claude Code scheduled task sends the nightly reminder.
 
 ## Month data format
 
