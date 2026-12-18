@@ -126,8 +126,8 @@ input[type=checkbox]{width:22px;height:22px;accent-color:var(--red)}
       </div>
       <div class="box">
         <p><b>How spoon or fork is chosen</b></p>
-        <p>Spoon: curry, rice bowls (丼), mapo tofu, mixed rice, soft tofu dishes. Fork: noodles, pasta, meatballs, fried or grilled meat and fish, nuggets, bread meals. Both when the day has one of each.</p>
-        <p class="ja">スプーン：カレー・丼・麻婆豆腐・混ぜご飯など。フォーク：麺類・パスタ・肉団子・揚げ物・焼き魚・パンの日など。</p>
+        <p>Fork only on noodle days: udon, ramen, yakisoba, pasta and the like. Every other day is spoon, including rice, curry, rice bowls, fried chicken and fish, and bread days.</p>
+        <p class="ja">フォークは麺の日（うどん・ラーメン・焼きそば・パスタなど）だけ。それ以外はすべてスプーンです。</p>
       </div>
     </div>
     <div id="preview"></div>
@@ -172,17 +172,17 @@ const day=(d,staple,main,side,soup,drink,snack,utensil)=>({d,staple,main,side,so
 const DEC={ym:"2026-12",school:"島名保育園",
  days:[
   day(1,R,T("豚ニラ玉","Pork and garlic-chive omelette"),T("キャベツの昆布和え","Cabbage with kelp"),T("大根の味噌汁","Daikon miso soup"),M,T("揚げパン","Sugar fried bread"),"spoon"),
-  day(2,R,T("回鍋肉","Twice-cooked pork"),T("じゃこ和え","Greens with baby sardines"),T("わかめスープ","Wakame seaweed soup"),M,T("おふラスク","Wheat-gluten rusks"),"fork"),
+  day(2,R,T("回鍋肉","Twice-cooked pork"),T("じゃこ和え","Greens with baby sardines"),T("わかめスープ","Wakame seaweed soup"),M,T("おふラスク","Wheat-gluten rusks"),"spoon"),
   day(3,R,T("野菜の味噌煮","Vegetables simmered in miso"),T("納豆","Natto (fermented soybeans)"),T("じゃが芋の味噌汁","Potato miso soup"),M,T("ピザ","Pizza"),"spoon"),
   day(4,null,T("和風パスタ","Japanese-style pasta"),T("じゃが芋の胡麻サラダ","Potato sesame salad"),T("小松菜のスープ","Komatsuna greens soup"),M,T("雪の宿せんべい","Sweet rice crackers (Yuki-no-Yado)"),"fork"),
   {d:5,event:T("♪クリスマス発表会♪","Christmas recital"),utensil:"none"},
-  day(7,R,T("豚肉ごぼう","Pork with burdock root"),T("大根とツナのサラダ","Daikon and tuna salad"),T("なめこの味噌汁","Nameko mushroom miso soup"),M,T("豆腐ドーナツ","Tofu doughnuts"),"fork"),
+  day(7,R,T("豚肉ごぼう","Pork with burdock root"),T("大根とツナのサラダ","Daikon and tuna salad"),T("なめこの味噌汁","Nameko mushroom miso soup"),M,T("豆腐ドーナツ","Tofu doughnuts"),"spoon"),
   day(8,null,T("味噌ラーメン","Miso ramen"),T("しゅうまい","Shumai dumplings"),T("みかん","Mandarin orange"),M,T("塩昆布おにぎり","Salted-kelp rice ball"),"fork"),
-  day(9,R,T("ミートボール","Meatballs"),T("三色和え","Three-colour vegetable salad"),T("チンゲン菜のスープ","Bok choy soup"),M,T("ぽたぽた焼き","Sweet rice crackers (Potapota-yaki)"),"fork"),
-  day(10,R,T("さばの味噌煮","Mackerel simmered in miso"),T("ポテトサラダ","Potato salad"),T("けんちん汁","Kenchin vegetable and tofu soup"),M,T("ジャムサンド","Jam sandwich"),"fork"),
-  day(11,R,T("唐揚げネギソース","Fried chicken with green-onion sauce"),T("もやしのじゃこ和え","Bean sprouts with baby sardines"),T("玉葱の味噌汁","Onion miso soup"),M,T("かっぱえびせん","Shrimp chips (Kappa Ebisen)"),"fork"),
+  day(9,R,T("ミートボール","Meatballs"),T("三色和え","Three-colour vegetable salad"),T("チンゲン菜のスープ","Bok choy soup"),M,T("ぽたぽた焼き","Sweet rice crackers (Potapota-yaki)"),"spoon"),
+  day(10,R,T("さばの味噌煮","Mackerel simmered in miso"),T("ポテトサラダ","Potato salad"),T("けんちん汁","Kenchin vegetable and tofu soup"),M,T("ジャムサンド","Jam sandwich"),"spoon"),
+  day(11,R,T("唐揚げネギソース","Fried chicken with green-onion sauce"),T("もやしのじゃこ和え","Bean sprouts with baby sardines"),T("玉葱の味噌汁","Onion miso soup"),M,T("かっぱえびせん","Shrimp chips (Kappa Ebisen)"),"spoon"),
   day(12,null,T("焼きそば","Yakisoba fried noodles"),T("ぶどうゼリー","Grape jelly"),VS,B,T("ビスコ","Cream biscuits (Bisco)"),"fork"),
-  day(14,R,T("筑前煮","Chikuzen-ni (chicken and root vegetables)"),T("さつま芋サラダ","Sweet potato salad"),T("小松菜の味噌汁","Komatsuna miso soup"),M,T("マカロニみたらし","Macaroni with sweet soy glaze"),"fork"),
+  day(14,R,T("筑前煮","Chikuzen-ni (chicken and root vegetables)"),T("さつま芋サラダ","Sweet potato salad"),T("小松菜の味噌汁","Komatsuna miso soup"),M,T("マカロニみたらし","Macaroni with sweet soy glaze"),"spoon"),
   day(15,R,T("チキンカレー","Chicken curry"),T("大根のカニカマサラダ","Daikon and crab-stick salad"),T("白菜のスープ","Napa cabbage soup"),M,T("ばかうけ","Rice crackers (Bakauke)"),"spoon"),
   day(16,null,T("あんかけうどん","Udon in thick savoury sauce"),T("大豆の五目煮","Soybeans simmered with vegetables"),T("みかん缶","Canned mandarin oranges"),M,T("誕生会（ほうれん草のケーキ）","Birthday party (spinach cake)"),"fork"),
   day(17,R,T("五目豆腐","Tofu simmered with vegetables"),T("青菜とツナの香味和え","Greens and tuna, aromatic dressing"),T("もやしのスープ","Bean sprout soup"),M,T("いももち","Potato mochi"),"spoon"),
@@ -190,8 +190,8 @@ const DEC={ym:"2026-12",school:"島名保育園",
   day(19,null,T("焼肉丼","Grilled beef rice bowl"),T("オレンジゼリー","Orange jelly"),VS,B,T("サラダせんべい","Salted rice crackers"),"spoon"),
   day(21,null,T("中華丼","Chinese-style rice bowl"),T("わかめサラダ","Wakame salad"),T("豆腐のスープ","Tofu soup"),M,T("マシュマロサンド","Marshmallow sandwich"),"spoon"),
   day(22,null,T("三色丼","Three-colour rice bowl"),T("南瓜のサラダ","Pumpkin salad"),T("ほうれん草の味噌汁","Spinach miso soup"),M,T("フライドポテト","French fries"),"spoon"),
-  day(23,T("混ぜご飯","Mixed rice"),T("豆腐のナゲット","Tofu nuggets"),T("バナナ","Banana"),T("ちゃんこ鍋","Chanko hot pot"),M,T("ちんすこう","Okinawan shortbread (chinsuko)"),"both"),
-  day(24,T("ロールパン","Bread roll"),T("鶏のバジル焼き","Basil grilled chicken"),T("ポークビーンズ","Pork and beans"),T("キャベツのスープ","Cabbage soup"),M,T("クリスマスムース","Christmas mousse"),"both"),
+  day(23,T("混ぜご飯","Mixed rice"),T("豆腐のナゲット","Tofu nuggets"),T("バナナ","Banana"),T("ちゃんこ鍋","Chanko hot pot"),M,T("ちんすこう","Okinawan shortbread (chinsuko)"),"spoon"),
+  day(24,T("ロールパン","Bread roll"),T("鶏のバジル焼き","Basil grilled chicken"),T("ポークビーンズ","Pork and beans"),T("キャベツのスープ","Cabbage soup"),M,T("クリスマスムース","Christmas mousse"),"spoon"),
   day(25,null,T("豚丼","Pork rice bowl"),T("白菜の磯香和え","Napa cabbage with nori"),T("ほうれん草の味噌汁","Spinach miso soup"),M,T("リンゴゼリー","Apple jelly"),"spoon"),
   day(26,R,T("カレー","Curry"),T("ヨーグルト","Yogurt"),VS,B,T("マリービスケット","Marie biscuits"),"spoon"),
   day(28,R,T("マーボ豆腐","Mapo tofu"),T("中華サラダ","Chinese-style salad"),T("白菜のスープ","Napa cabbage soup"),M,T("源氏パイ","Puff pastry hearts (Genji Pie)"),"spoon")
@@ -295,7 +295,7 @@ Year: the sheet may show 令和N年度 (a fiscal year). Reiwa N = ${"2018"}+N. F
 Return: {"ym":"YYYY-MM","school":"name or empty","days":[{"d":day number,"staple":{"ja","en"}|null,"main":{"ja","en"},"side":{"ja","en"},"soup":{"ja","en"},"drink":{"ja","en"},"snack":{"ja","en"},"utensil":"spoon"|"fork"|"both"}], "notes":[{"ja","en"}], "nutrition":{"kcal","protein","fat","salt"} (numbers as strings, "" if absent), "letter":{"ja","en"}|null}
 A day with an event and no meals: {"d":n,"event":{"ja","en"},"utensil":"none"}. When the staple and main share one merged cell (e.g. ラーメン, 丼, パスタ), set staple null and put the dish in main.
 Copy the Japanese exactly as printed. English: short, natural dish names a parent understands; keep brand snack names with a description, e.g. "Cream biscuits (Bisco)".
-Utensil: spoon for curry, rice bowls (丼), mapo tofu, mixed rice, soft or crumbly dishes eaten with rice, stews; fork for noodles, pasta, ramen, udon, yakisoba, meatballs, fried or grilled meat or fish pieces, nuggets, bread-roll meals; both when the day's staple needs a spoon and the main needs a fork. This parent's earlier choices, follow them for the same or similar dishes:
+Utensil: fork ONLY when the main dish is noodles or pasta (udon, soba, ramen, yakisoba, pasta, spaghetti, macaroni dishes served as the meal, and similar). Every other day is spoon, including rice, curry, rice bowls (丼), fried or grilled meat and fish, meatballs, nuggets and bread-roll meals. Never use "both". This parent's earlier choices, follow them for the same or similar dishes:
 ${prefs.slice(-60).join("\n")}`;
 }
 let sample=null;

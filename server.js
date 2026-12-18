@@ -150,7 +150,7 @@ async function readMenuPhoto(base64Jpeg) {
 Year: the sheet may show 令和N年度 (a fiscal year). For months April–December the year is 2018+N; for January–March it is 2019+N.
 A day with an event and no meals: set "event", leave the meal fields null and utensil "none". When the staple and main share one merged cell (e.g. ラーメン, 丼, パスタ), staple is null and the dish goes in main. Days without an event have event null.
 Copy the Japanese exactly as printed. English: short, natural dish names a parent understands; keep brand snack names with a description, e.g. "Cream biscuits (Bisco)". Nutrition numbers as strings without units, "" if absent. letter is the short newsletter text (給食だより), or null.
-Utensil: spoon for curry, rice bowls (丼), mapo tofu, mixed rice, soft or crumbly dishes eaten with rice, stews; fork for noodles, pasta, ramen, udon, yakisoba, meatballs, fried or grilled meat or fish pieces, nuggets, bread-roll meals; both when the day's staple needs a spoon and the main needs a fork.
+Utensil: fork ONLY when the main dish is noodles or pasta (udon, soba, ramen, yakisoba, pasta, spaghetti, macaroni dishes served as the meal, and similar). Every other day is spoon, including rice, curry, rice bowls (丼), fried or grilled meat and fish, meatballs, nuggets and bread-roll meals. Never use "both".
 This parent's earlier choices; follow them for the same or similar dishes:
 ${prefs.slice(-80).join("\n")}`;
 

@@ -14,11 +14,9 @@ Bilingual (English / 日本語) helper for nursery parents: shows the monthly lu
 
 ## How spoon or fork is chosen
 
-| Spoon 🥄 | Fork 🍴 |
+| Fork 🍴 | Spoon 🥄 |
 |---|---|
-| Curry, rice bowls (丼), mapo tofu, mixed rice, soft tofu dishes, stews | Noodles, pasta, ramen, udon, yakisoba, meatballs, fried or grilled meat and fish, nuggets, bread-roll meals |
-
-"Both" when a day has one of each.
+| Only noodle days: udon, soba, ramen, yakisoba, pasta | Every other day: rice, curry, rice bowls (丼), fried or grilled meat and fish, meatballs, bread days |
 
 ## Layout
 

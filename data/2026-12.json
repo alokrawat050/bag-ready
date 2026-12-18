@@ -56,7 +56,7 @@
                 "ja": "おふラスク",
                 "en": "Wheat-gluten rusks"
             },
-            "utensil": "fork"
+            "utensil": "spoon"
         },
         {
             "d": 3,
@@ -145,7 +145,7 @@
                 "ja": "豆腐ドーナツ",
                 "en": "Tofu doughnuts"
             },
-            "utensil": "fork"
+            "utensil": "spoon"
         },
         {
             "d": 8,
@@ -198,7 +198,7 @@
                 "ja": "ぽたぽた焼き",
                 "en": "Sweet rice crackers (Potapota-yaki)"
             },
-            "utensil": "fork"
+            "utensil": "spoon"
         },
         {
             "d": 10,
@@ -226,7 +226,7 @@
                 "ja": "ジャムサンド",
                 "en": "Jam sandwich"
             },
-            "utensil": "fork"
+            "utensil": "spoon"
         },
         {
             "d": 11,
@@ -254,7 +254,7 @@
                 "ja": "かっぱえびせん",
                 "en": "Shrimp chips (Kappa Ebisen)"
             },
-            "utensil": "fork"
+            "utensil": "spoon"
         },
         {
             "d": 12,
@@ -307,7 +307,7 @@
                 "ja": "マカロニみたらし",
                 "en": "Macaroni with sweet soy glaze"
             },
-            "utensil": "fork"
+            "utensil": "spoon"
         },
         {
             "d": 15,
@@ -519,7 +519,7 @@
                 "ja": "ちんすこう",
                 "en": "Okinawan shortbread (chinsuko)"
             },
-            "utensil": "both"
+            "utensil": "spoon"
         },
         {
             "d": 24,
@@ -547,7 +547,7 @@
                 "ja": "クリスマスムース",
                 "en": "Christmas mousse"
             },
-            "utensil": "both"
+            "utensil": "spoon"
         },
         {
             "d": 25,
